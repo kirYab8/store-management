@@ -26,4 +26,14 @@ public class ProductMapper {
             true
     );
   }
+
+  public void updateEntityProduct(ProductEntity entity, UpdateProductRequest request) {
+    entity.setName(request.name());
+    entity.setDescription(request.description());
+    entity.setPrice(request.price());
+  }
+
+  public void updateEntityStock(ProductEntity entity, UpdateStockRequest request) {
+    entity.setStockQuantity(request.stockQuantity());
+  }
 }

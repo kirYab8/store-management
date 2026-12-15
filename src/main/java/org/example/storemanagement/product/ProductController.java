@@ -18,7 +18,7 @@ public class ProductController {
 
   @GetMapping("/{id}")
   public ResponseEntity<ProductResponse> getById(@PathVariable Long id) {
-    log.info("Called getById");
+    log.info("Called getById with id={}", id);
     return ResponseEntity.status(HttpStatus.OK)
             .body(service.getById(id));
   }
@@ -28,5 +28,33 @@ public class ProductController {
     log.info("Called create");
     return ResponseEntity.status(HttpStatus.CREATED)
             .body(service.create(request));
+  }
+
+  @PutMapping("/{id}")
+  public ResponseEntity<ProductResponse> updateProduct(
+          @PathVariable Long id,
+          @Valid @RequestBody UpdateProductRequest request
+  ) {
+    log.info("Called updateProduct with id={}, body={}", id, request);
+    return ResponseEntity.status(HttpStatus.OK)
+            .body(service.updateProduct(id, request));
+  }
+
+  @PatchMapping("/{id}/stock")
+  public ResponseEntity<ProductResponse> updateStock(
+          @PathVariable Long id,
+          @Valid @RequestBody UpdateStockRequest request
+  ) {
+    log.info("Called updateStock with id={}, body={}", id, request);
+    return ResponseEntity.status(HttpStatus.OK)
+            .body(service.updateStock(id, request));
+  }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<Void> cancelActive(@PathVariable Long id) {
+    log.info("Called cancelActive with id={}", id);
+    service.cancelActive(id);
+    return ResponseEntity.status(HttpStatus.NO_CONTENT)
+            .build();
   }
 }

@@ -1,7 +1,10 @@
 package org.example.storemanagement.product;
 
+import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class ProductService {
   private final ProductRepository repository;
@@ -25,5 +28,38 @@ public class ProductService {
     ProductEntity savedEntity = repository.save(entityToSave);
 
     return mapper.toResponse(savedEntity);
+  }
+
+  @Transactional
+  public ProductResponse updateProduct(
+          Long id,
+          UpdateProductRequest request
+  ) {
+    ProductEntity entity = repository.findById(id)
+            .orElseThrow(() -> new ProductNotFoundException("Product not found by id = " + id));
+
+    mapper.updateEntityProduct(entity, request);
+
+    return mapper.toResponse(entity);
+  }
+
+  @Transactional
+  public ProductResponse updateStock(
+          Long id,
+          UpdateStockRequest request
+  ) {
+    ProductEntity entity = repository.findById(id)
+            .orElseThrow(() -> new ProductNotFoundException("Product not found by id = " + id));
+
+    mapper.updateEntityStock(entity, request);
+    return mapper.toResponse(entity);
+  }
+
+  @Transactional
+  public void cancelActive(Long id) {
+    ProductEntity entity = repository.findById(id)
+            .orElseThrow(() -> new ProductNotFoundException("Product not found by id = " + id));
+    entity.setActive(false);
+    log.info("Successfully cancelled");
   }
 }
