@@ -1,4 +1,4 @@
-package org.example.storemanagement.product.dto;
+package org.example.storemanagement.product;
 
 import java.math.BigDecimal;
 

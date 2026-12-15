@@ -1,10 +1,7 @@
 package org.example.storemanagement.product;
 
-import lombok.extern.slf4j.Slf4j;
-import org.example.storemanagement.product.dto.ProductResponse;
 import org.springframework.stereotype.Service;
 
-@Slf4j
 @Service
 public class ProductService {
   private final ProductRepository repository;
@@ -18,7 +15,15 @@ public class ProductService {
   public ProductResponse getById(Long id) {
     ProductEntity product = repository.findById(id)
             .orElseThrow(() -> new ProductNotFoundException("Product not found by id = " + id));
-    return mapper.toDomain(product);
+    return mapper.toResponse(product);
   }
 
+  public ProductResponse create(CreateProductRequest request) {
+
+    var entityToSave = mapper.toEntity(request);
+
+    ProductEntity savedEntity = repository.save(entityToSave);
+
+    return mapper.toResponse(savedEntity);
+  }
 }

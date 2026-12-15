@@ -1,4 +1,4 @@
-package org.example.storemanagement.product;
+package org.example.storemanagement.web;
 
 import java.time.LocalDateTime;
 
