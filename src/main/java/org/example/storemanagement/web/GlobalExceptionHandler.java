@@ -45,11 +45,14 @@ public class GlobalExceptionHandler {
             .body(error);
   }
 
-  @ExceptionHandler(MethodArgumentNotValidException.class)
+  @ExceptionHandler(exception = {
+          MethodArgumentNotValidException.class,
+          IllegalArgumentException.class
+  })
   public ResponseEntity<ErrorResponseDto> handleMethodArgumentNotValidException (
-          MethodArgumentNotValidException e
+          Exception e
   ) {
-    log.error("Handle methodArgumentNotValidException");
+    log.error("Handle badRequest");
 
     ErrorResponseDto error = new ErrorResponseDto(
             "Bad request",

@@ -6,6 +6,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequestMapping("/api/products")
@@ -22,6 +25,14 @@ public class ProductController {
     return ResponseEntity.status(HttpStatus.OK)
             .body(service.getById(id));
   }
+
+  @GetMapping
+  public ResponseEntity<List<ProductResponse>> searchByFilter(@Valid @ModelAttribute ProductSearchFilter filter) {
+    log.info("Called searchByFilter");
+    return ResponseEntity.status(HttpStatus.OK)
+            .body(service.searchAllByFilter(filter));
+  }
+
 
   @PostMapping
   public ResponseEntity<ProductResponse> create(@Valid @RequestBody CreateProductRequest request) {

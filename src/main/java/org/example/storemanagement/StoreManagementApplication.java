@@ -1,4 +1,4 @@
-package org.example.storemanagement.product;
+package org.example.storemanagement;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
